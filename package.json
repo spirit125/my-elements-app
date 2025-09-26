@@ -8,14 +8,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run generate-routes && vite build",
+    "generate-routes": "node scripts/generate-routes.js",
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.18"
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
+    "glob": "^11.0.3",
     "vite": "^7.0.6",
     "vite-plugin-vue-devtools": "^8.0.0"
   }

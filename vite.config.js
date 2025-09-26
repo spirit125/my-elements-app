@@ -6,6 +6,11 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/test-my-elements-app/', 
+  //解決出現錯誤 `Uncaught ReferenceError: process is not defined`
+  define: {
+    'process.env': {}
+  },
   plugins: [
     vue({
       template: {
@@ -22,5 +27,19 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
+  },
+  build: {
+    chunkSizeWarningLimit: 3000, //檔案過大警告，預設500kb
+    // rollupOptions: {
+    //   output: {
+    //     manualChunks(id) {
+    //       // 檢查模組的 id 是否包含你的目標檔案路徑
+    //       if (id.includes('assets/my-elements.cjs.js')) {
+    //         // 回傳你想要的 chunk 名稱
+    //         return 'my-web-components'; 
+    //       }
+    //     },
+    //   },
+    // },
   },
 })
