@@ -19,7 +19,7 @@ import ShowLtContainer from './components/ce-show/ShowLtContainer.vue'
 import { createRouter, createWebHistory } from 'vue-router' 
 import { routes } from './router/generatedRoutes.js'
 
-console.log("BASE_URL", import.meta.env.BASE_URL)///test-my-elements-app/
+//console.log("BASE_URL", import.meta.env.BASE_URL)///test-my-elements-app/
 
 // 指定 URL 與對應的元件 
 // const routes = [ 
